@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emberfall Duels — an original elemental card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- enemy -->
+  <div class="enemy-zone">
+    <div class="enemy-hand" id="enemyHand"></div>
+    <div class="hero enemy" id="enemyHero">
+      <div class="portrait">👹</div>
+      <div class="meta">
+        <div class="name">Ash Warden</div>
+        <div class="title">Keeper of the Cold Hearth</div>
+        <div class="hpbar"><div class="hpfill" id="enemyHpFill"></div><div class="hptext" id="enemyHpText"></div></div>
+        <div class="badges" id="enemyBadges"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- middle -->
+  <div class="mid-zone">
+    <div class="vs-emblem">
+      <div class="flame">🔥</div>
+      <div class="round" id="roundLabel">Round 1</div>
+    </div>
+    <div id="banner"></div>
+    <div id="log"></div>
+  </div>
+
+  <!-- player -->
+  <div class="player-zone">
+    <div class="player-left">
+      <div class="hero" id="playerHero">
+        <div class="portrait">🧙</div>
+        <div class="meta">
+          <div class="name">You</div>
+          <div class="title">Ember Adept</div>
+          <div class="hpbar"><div class="hpfill" id="playerHpFill"></div><div class="hptext" id="playerHpText"></div></div>
+          <div class="badges" id="playerBadges"></div>
+        </div>
+      </div>
+      <div class="energy-row" id="energyRow"></div>
+      <div class="deck-info" id="deckInfo"></div>
+    </div>
+
+    <div id="hand"></div>
+
+    <div class="side-controls">
+      <button class="btn" id="endTurnBtn">End Turn ➤</button>
+      <button class="btn ghost" id="restartBtn">↻ Restart duel</button>
+      <div class="hint">Click a glowing card<br>to play it.</div>
+    </div>
+  </div>
+
+  <!-- title screen -->
+  <div class="overlay" id="titleScreen">
+    <div class="game-title">EMBERFALL<br>DUELS</div>
+    <div class="subtitle">An original elemental card duel. Outwit the Ash Warden with fire, frost,
+      storm and stone — reduce his <b>30 HP</b> to zero before he snuffs out your flame.</div>
+    <div class="showcase" id="showcase"></div>
+    <div class="rules">
+      <div class="rule"><b>⚡ Energy</b> — You start each round with more energy (up to 7). Cards cost energy to play.</div>
+      <div class="rule"><b>🃏 Draw</b> — Draw a card every turn. Empty deck? Fatigue bites harder each time.</div>
+      <div class="rule"><b>🛡️ Shield &amp; 🔥 Burn</b> — Shield absorbs damage. Burn ticks at the start of the victim's turn.</div>
+    </div>
+    <button class="btn" id="startBtn" style="font-size:19px;padding:16px 44px;">⚔️ Start Duel</button>
+    <div class="hint">Single-file game · works fully offline · no downloads, no accounts</div>
+  </div>
+
+  <!-- end screen -->
+  <div class="overlay hidden" id="endScreen">
+    <div class="end-title" id="endTitle">VICTORY</div>
+    <div class="subtitle" id="endText"></div>
+    <div class="stats">
+      <div><b id="statRounds">–</b>Rounds</div>
+      <div><b id="statCards">–</b>Cards played</div>
+      <div><b id="statDamage">–</b>Damage dealt</div>
+      <div><b id="statHp">–</b>HP remaining</div>
+    </div>
+    <button class="btn" id="againBtn" style="font-size:18px;padding:15px 40px;">↻ Duel Again</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
