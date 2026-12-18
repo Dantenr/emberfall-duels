@@ -1,4 +1,6 @@
 // The Ash Warden's brain: scores every playable card and plays the best while it is worth it.
+// Tuned by simulation: greedy play on both sides gives the player a slight edge,
+// so the Warden prefers efficient damage and only heals when actually hurt.
 import { G, sleep } from "./state.js";
 import { MAX_HP } from "./cards.js";
 import { playCard } from "./engine.js";
